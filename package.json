@@ -1,0 +1,66 @@
+{
+  "name": "@shiftposts/bdd-maestro",
+  "version": "0.1.0",
+  "description": "Convert Gherkin .feature files into Maestro YAML flow files for mobile testing",
+  "type": "module",
+  "bin": {
+    "bdd-maestro": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown && cp -r src/providers dist/providers",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shiftposts/bdd-maestro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shiftposts/bdd-maestro/issues"
+  },
+  "homepage": "https://github.com/shiftposts/bdd-maestro#readme",
+  "keywords": [
+    "gherkin",
+    "maestro",
+    "bdd",
+    "mobile-testing",
+    "feature-files",
+    "cucumber",
+    "test-automation",
+    "yaml"
+  ],
+  "license": "MIT",
+  "packageManager": "pnpm@9.13.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "dependencies": {
+    "@cucumber/gherkin": "^29.0.0",
+    "@cucumber/messages": "^26.0.0",
+    "chokidar": "^4.0.0",
+    "commander": "^13.0.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.0.0",
+    "tsdown": "^0.12.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
