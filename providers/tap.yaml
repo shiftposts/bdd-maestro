@@ -1,0 +1,19 @@
+steps:
+  - pattern: "I tap on {element}"
+    maestro:
+      - tapOn: "{element}"
+  - pattern: "I tap {element}"
+    maestro:
+      - tapOn: "{element}"
+  - pattern: "I double tap on {element}"
+    maestro:
+      - doubleTapOn: "{element}"
+  - pattern: "I double tap {element}"
+    maestro:
+      - doubleTapOn: "{element}"
+  - pattern: "I long press on {element}"
+    maestro:
+      - longPressOn: "{element}"
+  - pattern: "I long press {element}"
+    maestro:
+      - longPressOn: "{element}"

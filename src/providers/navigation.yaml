@@ -1,0 +1,19 @@
+steps:
+  - pattern: "I go back"
+    maestro:
+      - back
+  - pattern: "I press back"
+    maestro:
+      - back
+  - pattern: "I navigate back"
+    maestro:
+      - back
+  - pattern: "I open the link {url}"
+    maestro:
+      - openLink: "{url}"
+  - pattern: "I take a screenshot"
+    maestro:
+      - takeScreenshot
+  - pattern: "I take a screenshot named {name}"
+    maestro:
+      - takeScreenshot: "{name}"

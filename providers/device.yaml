@@ -1,0 +1,11 @@
+steps:
+  - pattern: "I wait for animations to finish"
+    maestro:
+      - waitForAnimationToEnd
+  - pattern: "animations have finished"
+    maestro:
+      - waitForAnimationToEnd
+  - pattern: "I wait {seconds} seconds"
+    maestro:
+      - waitForAnimationToEnd:
+          timeout: "{seconds}000"

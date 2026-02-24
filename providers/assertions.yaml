@@ -1,0 +1,16 @@
+steps:
+  - pattern: "I should see {element}"
+    maestro:
+      - assertVisible: "{element}"
+  - pattern: "I can see {element}"
+    maestro:
+      - assertVisible: "{element}"
+  - pattern: "{element} is visible"
+    maestro:
+      - assertVisible: "{element}"
+  - pattern: "I should not see {element}"
+    maestro:
+      - assertNotVisible: "{element}"
+  - pattern: "{element} is not visible"
+    maestro:
+      - assertNotVisible: "{element}"

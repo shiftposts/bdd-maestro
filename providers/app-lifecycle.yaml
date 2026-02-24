@@ -1,0 +1,13 @@
+steps:
+  - pattern: "I launch the app"
+    maestro:
+      - launchApp
+  - pattern: "the app is running"
+    maestro:
+      - launchApp
+  - pattern: "I stop the app"
+    maestro:
+      - stopApp
+  - pattern: "I close the app"
+    maestro:
+      - stopApp

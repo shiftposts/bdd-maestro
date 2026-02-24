@@ -1,0 +1,24 @@
+steps:
+  - pattern: "I enter {text} into {field}"
+    maestro:
+      - tapOn: "{field}"
+      - inputText: "{text}"
+  - pattern: "I type {text} into {field}"
+    maestro:
+      - tapOn: "{field}"
+      - inputText: "{text}"
+  - pattern: "I type {text}"
+    maestro:
+      - inputText: "{text}"
+  - pattern: "I enter {text}"
+    maestro:
+      - inputText: "{text}"
+  - pattern: "I clear the text"
+    maestro:
+      - eraseText: 100
+  - pattern: "I erase {count} characters"
+    maestro:
+      - eraseText: "{count}"
+  - pattern: "I hide the keyboard"
+    maestro:
+      - hideKeyboard
