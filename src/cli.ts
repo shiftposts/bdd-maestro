@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 import { Command } from "commander";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
 import { loadConfig } from "./config.js";
 import { generate, writeFlows } from "./generator.js";
 import { startWatcher } from "./watcher.js";
+import { resolveMaestro } from "./maestro.js";
 
 const program = new Command();
 
@@ -13,7 +16,8 @@ program
   .description(
     "Convert Gherkin .feature files into Maestro YAML flow files"
   )
-  .version("0.1.0");
+  .version("0.1.0")
+  .enablePositionalOptions();
 
 program
   .command("generate")
@@ -110,6 +114,42 @@ steps: []
     console.log("Created maestro/flows/");
 
     console.log("\nRun 'bdd-maestro generate' to create Maestro flows.");
+  });
+
+program
+  .command("execute")
+  .description("Generate flows and run them with Maestro")
+  .passThroughOptions()
+  .allowUnknownOption()
+  .argument("[args...]", "Extra arguments forwarded to maestro")
+  .action(async (extraArgs: string[]) => {
+    const config = loadConfig();
+    const result = await generate(config);
+
+    if (result.unmatched.length > 0) {
+      console.warn(`\n${result.unmatched.length} unmatched step(s):`);
+      for (const u of result.unmatched) {
+        console.warn(`  ${u.file}:${u.line} — ${u.text}`);
+      }
+      process.exitCode = 1;
+      return;
+    }
+
+    const tmpDir = mkdtempSync(join(tmpdir(), "bdd-maestro-"));
+    try {
+      writeFlows(result.flows, ".", tmpDir);
+      console.log(
+        `Generated ${result.flows.length} flow(s) to temp directory.`
+      );
+
+      const maestro = resolveMaestro();
+      const child = spawnSync(maestro, ["test", tmpDir, ...extraArgs], {
+        stdio: "inherit",
+      });
+      process.exitCode = child.status ?? 1;
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 
 program.parse();
