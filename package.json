@@ -44,10 +44,10 @@
   "license": "MIT",
   "packageManager": "pnpm@9.13.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "dependencies": {
     "@cucumber/gherkin": "^29.0.0",
